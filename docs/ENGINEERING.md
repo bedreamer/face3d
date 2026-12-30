@@ -18,7 +18,7 @@
 ## 2. 依赖与资产
 
 - Python 3.13（实测）；只用四个常见包：`numpy` / `opencv-python` / `scipy` / `mediapipe`
-- 两个官方资产（不随仓库提交，`deploy.py` 负责取）：
+- 两个官方资产（已打进仓库根目录的 `face3d_assets.zip`，`deploy.py` 自动解包）：
   - `face_landmarker.task` 3 758 596 B（Google MediaPipe，官方 GCS）
   - `canonical_face_model.obj` 45 999 B（MediaPipe canonical face model，GitHub raw）
   - （可选，仅交叉验证用）`depth_anything_v2_small.onnx` 99 MB（HuggingFace）

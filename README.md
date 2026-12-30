@@ -50,7 +50,7 @@
 git clone https://github.com/bedreamer/face3d.git
 cd face3d
 
-# 1) 部署：装依赖 + 取模型资产（首次联网 ~4 MB，之后走本地缓存）
+# 1) 部署：装依赖 + 取模型资产（仓库里自带 face3d_assets.zip，解包即可，不用联网）
 ./deploy.sh          # Linux / macOS
 .\deploy.ps1         # Windows PowerShell
 
@@ -79,10 +79,10 @@ sizes   : face width 148.1 mm | face height 167.3 mm | IPD 66.7 mm | nose protru
 | 顺序 | 来源 | 行为 |
 |---|---|---|
 | ① | `./models` 里已有且 **SHA-256 校验通过** | 直接用，不联网 |
-| ② | 离线资源包 `face3d_assets.zip`（放 `deploy.py` 同目录，或 `-Pack <路径>`） | 解包 + 校验 |
+| ② | 离线资源包 `face3d_assets.zip`（**已在仓库根目录**；也可 `-Pack <路径>` 指定） | 解包 + 校验 |
 | ③ | 网络下载（Google GCS / GitHub raw） | 前两级都没有时才走 |
 
-三个资产文件都是官方公开文件，**不随仓库提交**（体积原因）：
+两个资产文件都是官方公开文件，**已打进仓库根目录的 `face3d_assets.zip`**（3.35 MB，`deploy` 自动识别并解包，不用联网）：
 
 | 文件 | 大小 | 来源 |
 |---|---|---|
@@ -225,6 +225,7 @@ face3d/
 ├── run.ps1 / run.sh       执行入口（输入图片 → 输出模型）
 ├── demo.ps1 / demo.sh     一键演示（用自带测试图）
 ├── make_pack.py           重建离线资源包 face3d_assets.zip
+├── face3d_assets.zip      ★ 离线资源包（3.35 MB）：两个模型资产 + manifest.json（sha256）
 ├── requirements.txt       numpy / opencv-python / scipy / mediapipe
 ├── tests/test_face3d.py   鲁棒性测试
 ├── samples/sample_face.png  测试图（1024×1024 正脸）

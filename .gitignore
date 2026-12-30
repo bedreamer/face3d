@@ -10,9 +10,8 @@ build/
 dist/
 *.log
 
-# model assets: fetched by deploy.py (or supplied as face3d_assets.zip)
+# unpacked model assets (the pack face3d_assets.zip IS committed)
 models/
-face3d_assets.zip
 
 # generated outputs
 out/

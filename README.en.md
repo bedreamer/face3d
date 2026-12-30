@@ -49,7 +49,7 @@ Requirements: Python ≥ 3.9, Windows / Linux / macOS. **No GPU needed.**
 git clone https://github.com/bedreamer/face3d.git
 cd face3d
 
-# 1) deploy: install deps + fetch the two model assets (~4 MB, cached afterwards)
+# 1) deploy: install deps + unpack the two model assets (face3d_assets.zip ships with the repo - no network needed)
 ./deploy.sh          # Linux / macOS
 .\deploy.ps1         # Windows PowerShell
 
@@ -78,10 +78,10 @@ sizes   : face width 148.1 mm | face height 167.3 mm | IPD 66.7 mm | nose protru
 | Order | Source | Behaviour |
 |---|---|---|
 | ① | `./models` already holds files that pass the **SHA-256 check** | used as is, no network |
-| ② | offline pack `face3d_assets.zip` (next to `deploy.py`, or `-Pack <path>`) | unpacked + verified |
+| ② | offline pack `face3d_assets.zip` (**shipped in the repo root**; or `-Pack <path>`) | unpacked + verified |
 | ③ | network download (Google GCS / GitHub raw) | only when ①② are unavailable |
 
-The two assets are public Google MediaPipe files and are **not committed** to this repo:
+The two assets are public Google MediaPipe files, **bundled in `face3d_assets.zip` at the repo root** (3.35 MB; `deploy` picks it up automatically, no network needed):
 
 | File | Size | Source |
 |---|---|---|
@@ -218,6 +218,7 @@ face3d/
 ├── run.ps1 / run.sh       run a photo → model
 ├── demo.ps1 / demo.sh     one-shot demo on the bundled sample
 ├── make_pack.py           rebuild the offline asset pack face3d_assets.zip
+├── face3d_assets.zip      * offline asset pack (3.35 MB): two model assets + manifest.json (sha256)
 ├── requirements.txt       numpy / opencv-python / scipy / mediapipe
 ├── tests/test_face3d.py   robustness tests
 ├── samples/sample_face.png  sample photo (1024×1024 frontal)

@@ -1,0 +1,27 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.log
+
+# model assets: fetched by deploy.py (or supplied as face3d_assets.zip)
+models/
+face3d_assets.zip
+
+# generated outputs
+out/
+samples/sample_3d/
+tests/_out/
+*.blend1
+*.blend@
+
+# editor / os
+.DS_Store
+.idea/
+.vscode/
